@@ -97,3 +97,13 @@ body {
   color: var(--primary);
   border: 1px solid rgba(139, 92, 246, 0.2);
 }
+
+@media (max-width: 640px) {
+  .premium-card {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+  .glass {
+    border-radius: 16px;
+  }
+}
