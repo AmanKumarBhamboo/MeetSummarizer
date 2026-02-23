@@ -60,7 +60,7 @@ export async function POST(req: Request) {
     const sourceUrl = isYoutubeUrl ? body.transcript : undefined;
     const result = await summarizeTranscript(transcript, sourceUrl);
 
-    return NextResponse.json(result);
+    return NextResponse.json({ ...result, fullTranscript: transcript });
 
   } catch (error: unknown) {
     console.error("API ROUTE ERROR [/api/summarize]:", error);

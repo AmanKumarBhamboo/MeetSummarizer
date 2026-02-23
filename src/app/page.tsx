@@ -10,14 +10,17 @@ export default function Home() {
       <nav className="glass" style={{
         position: "fixed",
         top: 0,
-        width: "100%",
+        left: 0,
+        right: 0,
         zIndex: 100,
-        padding: "1rem 2rem",
+        padding: "0 2rem",
+        height: "72px",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         borderBottom: "1px solid var(--glass-border)",
-        borderRadius: 0
+        borderRadius: 0,
+        width: "100%"
       }}>
         <div style={{ fontWeight: 800, fontSize: "1.2rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
           <div style={{ 

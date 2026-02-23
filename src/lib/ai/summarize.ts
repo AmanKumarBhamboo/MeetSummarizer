@@ -1,15 +1,9 @@
 import { google } from "@ai-sdk/google";
-import { generateObject } from "ai";
+import { generateObject, generateText } from "ai";
 import { summarySchema, SummarySchema } from "../schema";
 
 /**
  * AI Service: Summarize Meeting Transcript
- * 
- * Uses the Vercel AI SDK to orchestrate a multi-agent workflow 
- * that cleans, analyzes, and synthesizes a raw meeting transcript.
- * 
- * @param transcript - The raw text of the meeting conversation.
- * @returns A structured object matching the SummarySchema.
  */
 export async function summarizeTranscript(transcript: string, sourceUrl?: string): Promise<SummarySchema> {
   try {
@@ -38,9 +32,29 @@ ${sourceUrl ? `- SOURCE ATRIBUTION: This content is from ${sourceUrl}. Please me
 
     return object;
   } catch (error: any) {
-    // Log error for internal tracking (in production, use a logger like Winston or Axiom)
     console.error("AI Service Error [summarizeTranscript]:", error);
-    const message = error?.message || "Failed to generate summary through AI agent collaboration.";
-    throw new Error(message);
+    throw new Error(error?.message || "Failed to generate summary.");
+  }
+}
+
+/**
+ * AI Service: Chat with Transcript
+ * Answers specific user questions based on the provided transcript.
+ */
+export async function chatWithTranscript(transcript: string, question: string): Promise<string> {
+  try {
+    const { text } = await generateText({
+      model: google("gemini-2.5-flash"),
+      system: `You are OmniSummary AI, a helpful assistant. You have access to a transcript of a meeting or video.
+Answer the user's question accurately based ONLY on the provided transcript. 
+If the information is not in the transcript, politely say you don't know based on the provided context.
+Keep your answers concise and professional.`,
+      prompt: `TRANSCRIPT:\n${transcript}\n\nQUESTION: ${question}`,
+    });
+
+    return text;
+  } catch (error: any) {
+    console.error("AI Service Error [chatWithTranscript]:", error);
+    throw new Error("Failed to get an answer from the AI.");
   }
 }
